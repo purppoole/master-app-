@@ -177,7 +177,7 @@ function priceBlock(small){
  return '<div class="price"><b>'+rub(PRICE.promo)+'</b><small><s>'+rub(PRICE.now)+'</s> без промокода · '+small+'</small></div>'+
  '<div class="promo"><div><span>Промокод</span><b>'+PROMO.code+'</b><em>Осталось '+PROMO.left+' мест по промокоду</em></div><button class="btn s sun" data-copy="'+PROMO.code+'">Копировать</button></div>';
 }
-function buyBtn(label,cls){return '<button class="btn block '+(cls||'')+'" data-pay>'+(label||'Купить')+'</button>';}
+function buyBtn(label,cls){return '<button class="btn block '+(cls||'')+'" data-pay><span style="display:block;text-align:center">'+(label||'Купить')+'<small style="display:block;font-size:13px;font-weight:500;line-height:1.3;margin-top:3px">(Доступ навсегда)</small></span></button>';}
 function faqHtml(n){return FAQ.slice(0,n||FAQ.length).map(function(q){return '<details><summary>'+q[0]+'</summary><div class="a">'+q[1]+'</div></details>';}).join('');}
 function rowHtml(k){var p=P[k],w=num(p.works),m=num(p.mats);
  return '<div class="row" data-t="'+k+'"><div class="ic"><img src="'+U('img/ico-'+p.ico+'.webp')+'" alt=""></div><div><b>'+p.n+'</b><small>'+(w.p?w.p+' ':'')+w.n+' '+jobs(w.n)+' · '+(m.p?m.p+' ':'')+m.n+' '+materials(m.n)+'</small></div><span class="ch">›</span></div>';}
