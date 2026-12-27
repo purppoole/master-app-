@@ -87,10 +87,19 @@ p{margin:0}button{font:inherit;color:inherit}
 .sec{display:flex;flex-wrap:wrap;gap:8px}.sec span{background:var(--sage);color:var(--green-d);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600}
 /* price */
 .price b{font-family:var(--fd);font-size:44px;color:var(--green-d);display:block;line-height:1}.price small{display:block;color:var(--muted);margin-top:6px}
-.promo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--yel,#FFF2CC);border:1.5px dashed var(--sun);border-radius:14px;padding:12px 14px;background:#FFF2CC}
-.promo span{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block}
-.promo b{font-family:var(--fm);font-size:20px;letter-spacing:.05em}
-.promo em{font-style:normal;font-size:13px;color:var(--muted);display:block;margin-top:2px}
+/* Новогоднее предложение */
+.price b{font-size:clamp(32px,10vw,44px)}
+.price s{white-space:nowrap}
+.btn.holiday{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:5px;isolation:isolate;overflow:hidden;position:relative;padding:13px 8px 12px;border:1px solid #09533f;color:#fff;background:linear-gradient(110deg,#07523f,#0b7054 55%,#07523f);text-align:center;line-height:1.25}
+.holiday .ribbon{display:flex;align-items:center;justify-content:center;gap:6px;color:#ffe7a8;font-size:clamp(12px,3.55vw,15px);font-weight:600}
+.holiday .ribbon svg{width:1.3em;height:1.3em;flex:none}
+.holiday .offer-main{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:center;align-items:baseline;font-size:clamp(16px,4.4vw,20px);font-weight:800}
+.holiday s{font-size:.84em;color:#d3e7de;font-weight:500;white-space:nowrap}
+.holiday .lifetime{font-size:13px;color:#e5f5ed;font-weight:500}
+.holiday:before,.holiday:after{content:'';position:absolute;z-index:-1;height:100%;width:13%;opacity:.14;background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/18px 18px;pointer-events:none}
+.holiday:before{left:0;bottom:0}.holiday:after{right:0;top:0}
+.price .until{color:var(--green-d);display:block;margin-top:6px;font-size:14px;font-weight:700}
+
 .ck{color:var(--green);font-weight:800}
 /* faq */
 details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
@@ -114,7 +123,7 @@ details .a{padding:0 16px 14px;color:var(--muted);font-size:15px}
 .toast{position:fixed;left:50%;bottom:calc(90px + var(--sab));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;display:none}
 .toast.on{display:block}
 .foot{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 0}
-.seats{margin:10px 0 2px;font:700 15px/1.3 inherit;color:#b5470f;display:flex;align-items:center;gap:8px}.seats:before{content:'';width:9px;height:9px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 4px rgba(232,89,12,.18)}.btn.nf{background:var(--sage,#E3EEE6);color:var(--green-d,#0F5D43);border:1.5px dashed var(--green,#12805D);flex-direction:column;gap:2px;line-height:1.2}
+.btn.nf{background:var(--sage,#E3EEE6);color:var(--green-d,#0F5D43);border:1.5px dashed var(--green,#12805D);flex-direction:column;gap:2px;line-height:1.2}
 .btn.nf small{display:block;font-weight:500;font-size:13px;opacity:.85}
 .tlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tlist div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.tlist b{display:block;font-size:15px}
 #watchClip{display:flex;align-items:center;gap:14px;padding:8px 16px;width:100%;font:inherit;font-weight:bold;text-align:left;background:#f8f5ec;border:0;color:#153e31;cursor:pointer}#watchClip span{display:grid;place-items:center;width:82px;height:54px;background:linear-gradient(#0002,#0003),url(video-cover.jpg) center 32%/cover;color:white;border-radius:10px}#clipBox{background:#101412;color:white;padding:0;border:0;border-radius:12px}#clipBox::backdrop{background:#000b}#clipBox video{display:block;width:min(390px,88vw);max-height:74vh}#clipBox button{display:block;margin-left:auto;background:transparent;border:0;color:white;padding:12px;cursor:pointer}</style><style>.shot .bar{height:auto;min-height:35px;padding:6px 12px}.shot #vn{margin-left:auto}#pvWindow{height:clamp(230px,53vh,570px);height:clamp(230px,53dvh,570px);overflow:auto;cursor:grab;background:#eee;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;scroll-behavior:auto;scrollbar-color:#8caa9b #eee}#pvWindow:active{cursor:grabbing}#pvBox{overflow:hidden;position:relative}#paper{transform-origin:0 0;background:white;color:black;font:10pt/1.18 Arial,sans-serif;pointer-events:none;text-align:left;letter-spacing:normal}#paper img{width:100%;display:block}#paper table{border-collapse:collapse;table-layout:fixed;width:100%;font:inherit;color:inherit}#paper th,#paper td{border:1px solid #171717;padding:2px 3px;overflow-wrap:anywhere;vertical-align:middle;height:20px}#paper th,#paper .xlSection{background:#2f5597;color:white;font:bold 9pt/1.3 Arial;text-align:center;height:53px}#paper .xlSection{height:24px}.xlName{font:bold 14pt Arial;display:flex;align-items:center;gap:10px}.xlName b,.xlGray{background:#d9d9d9;font:bold 10pt Arial;padding:3px}.xlNote{font:italic 10pt Arial;color:#555;padding:3px 0}.xlNote strong{float:right;padding:0 6px;background:#fff2cc;color:black}.xlLogo{display:flex;align-items:center;justify-content:space-around;text-align:center;height:82px;font-style:italic}.xlTitle{text-align:center;background:#fff2cc;font:bold 16pt Arial;padding:8px;margin-bottom:15px}.xlTitle small{font:11pt Arial}#sheets,.xlControls{position:relative;display:flex;overflow-x:auto;background:#f3f5f4;align-items:center;border-top:1px solid #ccc}#sheets:empty{display:none}.shot button{flex:none;font:600 13px Arial;color:#185f43;padding:10px;background:none;border:0;white-space:nowrap}#sheets button[aria-pressed=true]{background:white;box-shadow:inset 0 -3px #217346}.xlControls{justify-content:space-between;background:white}.xlControls button:first-child,.xlControls button:last-child{font-size:21px;padding:6px 15px}.xlControls button:disabled{opacity:.35}#paper .xf0{background:#D9D9D9;color:black;font-weight:700;font-size:10.0pt;text-align:left}#paper .xf1{background:#FFF2CC;color:black;font-weight:400;font-size:10.0pt;text-align:left}#paper .xf2{background:#FFF2CC;color:black;font-weight:400;font-size:10.0pt;text-align:center}#paper .xf3{background:#FFF2CC;color:#0000FF;font-weight:400;font-size:10.0pt;text-align:center}#paper .xf4{background:#FFF2CC;color:#0000FF;font-weight:400;font-size:10.0pt;text-align:right}#paper .xf5{background:white;color:black;font-weight:400;font-size:10.0pt;text-align:right}#paper .xf6{background:#D9D9D9;color:#000000;font-weight:700;font-size:10.0pt;text-align:left}#paper .xf7{background:#D9D9D9;color:#000000;font-weight:700;font-size:10.0pt;text-align:left}#paper .xf8{background:#2F5597;color:#FFFFFF;font-weight:700;font-size:10.0pt;text-align:left}#paper .xf9{background:#FFF2CC;color:black;font-weight:400;font-size:10.0pt;text-align:right}#paper .xf10{background:white;color:black;font-weight:400;font-size:10.0pt;text-align:center}.vtabs{flex-wrap:wrap}.vtabs .vtab{font-size:13px;padding:7px 10px}#paper .fields td{height:32px;padding:5px 9px;color:#1e2a24;border:1px solid #dddfd9}#paper .fields .section td,.kpTop{background:#0d3a26;color:white;font:bold 11pt Arial}#paper .fields .info td{color:#7b8178;font-style:italic}#paper .fields .big td{font:bold 16pt Arial;color:#0d3a26;height:46px}.entry{background:#fff2cc}.kpTop{font-size:15pt;padding:18px}.kpTitle{font:bold 18pt Arial;color:#0d3a26;margin:15px 0 4px}.kpNumber{color:#12855f}.parties,.docRef{padding:10px 3px;line-height:1.65}.docTitle{text-align:center;font:bold 14pt Arial;padding:12px}.docTotal{font-weight:bold;background:#e7eef9}#paper .proposal th{background:#eeeae0;color:#0d3a26}#paper .proposal td,#paper .proposal th{border:1px solid #d9dfda;height:29px;padding:4px}#paper .proposal .docTotal{background:#0d3a26;color:white}#paper .proposal tr:not(.docTotal) td:first-child{color:#12855f}#paper .sign td{height:47px;border:none}#paper .documentGrid td{height:24px}#paper .xlNote{padding:5px 0}#priceHint:not(:empty),.setArt{position:relative;container-type:inline-size;margin-top:14px;border-radius:14px;overflow:hidden}.setArt img{width:100%;height:auto}.setArt>div{position:absolute;left:42.5%;top:6%;width:50%;height:22.5%;padding-left:2%;display:flex;flex-direction:column;justify-content:center;background:#fdfdfd;color:#303c35;font:600 3.85cqw/1.3 Onest,sans-serif}.setArt>div>b{font:800 5cqw/1.25 Onest,sans-serif;color:#13775b;margin-bottom:.55cqw}.priceLock{display:block;text-align:center;font-size:12px;line-height:1}</style></head><body>
@@ -143,8 +152,12 @@ var GROUPS=['Инженерные системы','Отделка','Строит
 /* ===== НАСТРОЙКИ (те же, что на сайте) ===== */
 var PAY='https://link.payform.ru/?paymentLinkId=8551c4ba-08ef-4eac-916e-472c0bf1ae49'; /* оплата из Telegram */
 var PAY_MAX='https://payform.ru/tpcTf42/'; /* оплата из MAX */
-var PRICE={now:1490,old:1990,promo:1490}; var SEATS=20; function seatW(n){var m=n%100,k=n%10;if(m>10&&m<20)return 'мест';if(k==1)return 'место';if(k>1&&k<5)return 'места';return 'мест';}
-var PROMO={on:false,code:'MASTER500',off:500,left:19}; /* left обновляется вручную по реальным продажам */
+var SALE_END=Date.parse('2027-01-01T00:00:00+03:00');
+var REGULAR_PRICE=1990, SALE_PRICE=1290;
+function isSale(){return !isMax && Date.now()<SALE_END;}
+function currentPrice(){return isMax?1490:(isSale()?SALE_PRICE:REGULAR_PRICE);}
+function amount(){return '<span data-amount style="white-space:nowrap">'+rub(currentPrice())+'</span>';}
+
 var contactUrl='https://t.me/Kozlov_Ander';
 /* ========================================= */
 var SH=[['Прайс работ'],['Прайс для клиента'],['Смета'],['Допсоглашение'],['Акт'],['Материалы'],['Данные заказчика'],['КП']];
@@ -162,7 +175,7 @@ var FAQ=[
 ];
 var TGW=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.platform&&Telegram.WebApp.platform!=='unknown')?Telegram.WebApp:null;
 var W=TGW||window.WebApp||null; /* Telegram, если открыто в Telegram; иначе MAX */
-if(!TGW&&window.WebApp)PAY=PAY_MAX;
+var isMax=!TGW&&!!(window.WebApp&&window.WebApp.initData); if(isMax)PAY=PAY_MAX;
 function U(p){return (window.__M&&window.__M[p])||p;}
 function $(s,e){return (e||document).querySelector(s);}
 function rub(n){return n.toLocaleString('ru-RU')+' ₽';}
@@ -173,22 +186,46 @@ function openExt(u){hap();try{if(W&&W.openLink){W.openLink(u);return;}}catch(e){
 function openTg(u){hap();try{if(TGW&&TGW.openTelegramLink){TGW.openTelegramLink(u);return;}}catch(e){}openExt(u);}
 function num(s){var m=/(более|почти)?\s*(\d+)/.exec(s)||[];return {p:m[1]||'',n:m[2]||''};}
 function priceBlock(small){
- if(!PROMO.on||PROMO.left<1)return '<div class="price"><b>'+rub(PRICE.now)+'</b><small>'+(PRICE.old?'<s>'+rub(PRICE.old)+'</s> скидка · ':'')+small+'</small></div>'+(SEATS>0?'<div class="promo"><div><span>Цена со скидкой '+rub(PRICE.now)+'</span><b>Осталось '+SEATS+' '+seatW(SEATS)+'</b><em>по этой цене</em></div></div>':'');
- return '<div class="price"><b>'+rub(PRICE.promo)+'</b><small><s>'+rub(PRICE.now)+'</s> без промокода · '+small+'</small></div>'+
- '<div class="promo"><div><span>Промокод</span><b>'+PROMO.code+'</b><em>Осталось '+PROMO.left+' мест по промокоду</em></div><button class="btn s sun" data-copy="'+PROMO.code+'">Копировать</button></div>';
+ var old=isMax||isSale()?'<s data-season>'+rub(REGULAR_PRICE)+'</s> ':'';
+ return '<div class="price"><b>'+amount()+'</b><small>'+old+small+'</small>'+
+ (isSale()?'<span class="until" data-season>Новогодняя цена до 1 января, 00:00 мск</span>':'')+'</div>';
 }
-function buyBtn(label,cls){return '<button class="btn block '+(cls||'')+'" data-pay><span style="display:block;text-align:center">'+(label||'Купить')+'<small style="display:block;font-size:13px;font-weight:500;line-height:1.3;margin-top:3px">(Доступ навсегда)</small></span></button>';}
+function buyBtn(label,cls){
+ var sale=isSale();
+ var mark='<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M12 1v22M2.5 6.5l19 11m0-11-19 11M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.7l4.1-1.2-1.1-4.1m10.8 13.2-1.1-4.1 4.1-1.2M3.6 13.3l4.1 1.2-1.1 4.1M17.4 5.4l-1.1 4.1 4.1 1.2"/></svg>';
+ var regular='<span style="display:block;text-align:center">'+label+' за '+amount()+'<small style="display:block;font-size:13px;font-weight:500;margin-top:3px">(Доступ навсегда)</small></span>';
+ if(!sale)return '<button class="btn block '+(cls||'')+'" data-pay>'+regular+'</button>';
+ return '<button class="btn block holiday '+(cls||'')+'" data-pay data-label="'+esc(label)+'"><span class="ribbon">'+mark+'Новогодняя акция до 1 января</span>'+
+ '<span class="offer-main"><span>'+label+' за '+amount()+'</span><s>'+rub(REGULAR_PRICE)+'</s></span>'+
+ '<span class="lifetime">(Доступ навсегда)</span></button>';
+}
+function refreshPrices(){
+ if(isMax||isSale()||!document.querySelector('.holiday'))return false;
+ document.querySelectorAll('.holiday').forEach(function(b){
+   b.outerHTML=buyBtn(esc(b.getAttribute('data-label')),b.classList.contains('o')?'o':'');
+ });
+ document.querySelectorAll('[data-season]').forEach(function(n){n.remove();});
+ document.querySelectorAll('[data-amount]').forEach(function(n){n.textContent=rub(currentPrice());});
+ return true;
+}
+function scheduleSaleEnd(){
+ if(!isSale()){refreshPrices();return;}
+ setTimeout(scheduleSaleEnd,Math.min(SALE_END-Date.now()+50,2147483647));
+}
+document.addEventListener('visibilitychange',refreshPrices);
+window.addEventListener('pageshow',refreshPrices);
+window.addEventListener('focus',refreshPrices);
+
 function faqHtml(n){return FAQ.slice(0,n||FAQ.length).map(function(q){return '<details><summary>'+q[0]+'</summary><div class="a">'+q[1]+'</div></details>';}).join('');}
 function rowHtml(k){var p=P[k],w=num(p.works),m=num(p.mats);
  return '<div class="row" data-t="'+k+'"><div class="ic"><img src="'+U('img/ico-'+p.ico+'.webp')+'" alt=""></div><div><b>'+p.n+'</b><small>'+(w.p?w.p+' ':'')+w.n+' '+jobs(w.n)+' · '+(m.p?m.p+' ':'')+m.n+' '+materials(m.n)+'</small></div><span class="ch">›</span></div>';}
-
 function fbk(im){if(im.getAttribute('data-fb'))return;im.setAttribute('data-fb','1');var s=im.getAttribute('src');im.src=s.replace(/^img\//,'');}
 var V={};
 V.home=function(){return ''+"<button type=\"button\" id=\"watchClip\"><span aria-hidden=\"true\">▶</span>Как считает таблица</button>"+
 '<section class="hero"><div class="pad"><div class="txt"><div class="eyebrow">Таблицы Excel для мастеров</div>'+
 '<h1>Смета, допсоглашение и акт в одной таблице</h1>'+
 '<p class="lead">29 таблиц для мастеров. Электрика, сантехника, вентиляция, сварка, отделка и другие направления. Впишите объём работ, остальное посчитается само.</p>'+
-'<div class="cta"><button class="btn block" data-v="catalog">Посмотреть таблицы</button><button class="btn block nf" data-v="shablony">Не нашли свою таблицу?<small>Есть пустые шаблоны под любое направление</small></button>'+buyBtn('Купить набор за '+rub(PROMO.on&&PROMO.left>0?PRICE.promo:PRICE.now),'o')+'</div>'+(SEATS>0?'<div class="seats">Осталось '+SEATS+' '+seatW(SEATS)+' по цене '+rub(PRICE.now)+(PRICE.old?' вместо '+rub(PRICE.old):'')+'</div>':'')+
+'<div class="cta"><button class="btn block" data-v="catalog">Посмотреть таблицы</button><button class="btn block nf" data-v="shablony">Не нашли свою таблицу?<small>Есть пустые шаблоны под любое направление</small></button>'+buyBtn('Купить набор','o')+'</div>'+
 '<div class="facts"><span>29 таблиц</span><span>КП и смета</span><span>один архив с файлами</span></div></div>'+
 '<figure><img src="'+U('img/hero.webp')+'" alt="Смета и акт в Excel" width="800" height="600" style="width:100%"></figure></div></section>'+
 '<section class="band"><div class="pad"><div class="head"><div class="eyebrow">Как это работает</div><h2>Четыре шага до акта</h2></div><div class="steps">'+
@@ -203,12 +240,10 @@ V.home=function(){return ''+"<button type=\"button\" id=\"watchClip\"><span aria
 '<tr><td><b>Видеоинструкции</b><br><small>Excel, Google Таблицы, телефон, шаблоны, договор и расписки</small></td><td class="c">7</td></tr><tr><td><b>Пустые шаблоны</b><br><small>для ваших услуг</small></td><td class="c">8</td></tr></table></div></section>'+
 '<section class="band sage"><div class="pad"><div class="head"><div class="eyebrow">Цена</div><h2>Один платёж, без подписки</h2></div><div class="card">'+priceBlock('все 29 таблиц и документы')+'<div class="setArt"><img loading="lazy" width="680" height="800" src="'+U('img/set.webp')+'" alt="В набор входят таблицы, договоры, расписки, акт и видеоинструкции по Excel, Google Таблицам и работе с телефона"><div><b>Таблицы</b>29 таблиц Excel<br>Смета, КП, акт, прайс<br>и допсоглашение</div></div>'+'<div style="height:14px"></div>'+buyBtn('Купить набор')+'</div></div></section>'+
 '<section class="band"><div class="pad"><div class="head"><div class="eyebrow">Вопросы</div><h2>Частые вопросы</h2></div>'+faqHtml(4)+'<button class="btn o block" data-v="faq" style="margin-top:6px">Все вопросы</button><div class="foot">версия 7</div></div></section>';};
-
 V.catalog=function(){var h='<section class="band"><div class="pad"><div class="head"><div class="eyebrow">Каталог</div><h2>Все таблицы для мастеров</h2><p class="lead">29 таблиц по направлениям. В каждой прайс, КП, смета, допсоглашение и акт.</p></div>'+
 '<input class="search" id="q" placeholder="Найти таблицу: полы, окна, отопление" autocomplete="off"><div class="chips" id="fc"><button class="fchip" data-g="" aria-pressed="true">Все</button>'+GROUPS.map(function(g){return '<button class="fchip" data-g="'+g+'" aria-pressed="false">'+g+'</button>';}).join('')+'</div><div class="none" id="none" hidden>Готовой таблицы под это не нашлось. Возьмите пустой шаблон: впишите свои работы и цены, и смета соберётся сама.</div><div id="lst"></div><div style="margin-top:16px"><button class="btn block nf" data-v="shablony">Не нашли свою таблицу?<small>Есть пустые шаблоны под любое направление</small></button></div></div></section>';return h;};
 V.catalog.after=function(){var g='',q=$('#q');function draw(){var t=q.value.trim().toLowerCase(),out='',n=0;GROUPS.forEach(function(gr){if(g&&g!==gr)return;var items=ORDER.filter(function(k){return GR[k]===gr&&(!t||(P[k].n+' '+P[k].sec.join(' ')+' '+(aliases[k]||'')).toLowerCase().indexOf(t)>-1);});if(!items.length)return;n+=items.length;out+='<div class="gtitle">'+gr+' · '+items.length+'</div><div class="list">'+items.map(rowHtml).join('')+'</div>';});$('#lst').innerHTML=out;$('#none').hidden=n>0;}
  q.addEventListener('input',draw);[].forEach.call(document.querySelectorAll('#fc .fchip'),function(b){b.addEventListener('click',function(){g=b.getAttribute('data-g');[].forEach.call(document.querySelectorAll('#fc .fchip'),function(x){x.setAttribute('aria-pressed',x===b);});hap();draw();});});draw();};
-
 V.table=function(k){var p=P[k],w=num(p.works),m=num(p.mats);
  return '<section class="hero"><div class="pad"><div class="txt"><div class="eyebrow">'+GR[k]+'</div><h1 style="font-size:24px">'+p.n+'</h1><p class="lead">'+p.lead+'</p></div></div></section>'+
  '<section class="band"><div class="pad"><div class="nums"><div class="num"><small>'+('В прайсе')+'</small><b>'+w.n+'</b><span>'+jobs(w.n)+'</span></div><div class="num"><small>'+('В списке')+'</small><b>'+m.n+'</b><span>'+materials(m.n)+'</span></div></div></div></section>'+
@@ -216,7 +251,7 @@ V.table=function(k){var p=P[k],w=num(p.works),m=num(p.mats);
  '<div id="priceHint"></div><div class="shot"><div class="bar"><i></i><i></i><i></i><span id="vn"></span></div><div id="pvWindow" tabindex="0" role="region" aria-label="Лист Excel, только просмотр"><div id="pvBox"><div id="paper"></div></div></div><div id="sheets"></div><div class="xlControls"><button id="pvLess" aria-label="Уменьшить">−</button><button id="pvFit" title="По ширине">По ширине</button><button id="pvTop">↑ В начало</button><button id="pvMore" aria-label="Увеличить">+</button></div></div><p class="vcap" id="vc"></p></div></section>'+
  '<section class="band"><div class="pad"><div class="head"><div class="eyebrow">Что в прайсе</div><h2>Разделы работ</h2></div><div class="sec">'+p.sec.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div>'+
  '<p class="lead" style="margin-top:14px;font-size:14.5px">'+(p.sheets.length>1?'Вкладки прайса: '+p.sheets.join(', ')+'. ':p.sheets[0]+'. ')+'Подходит для '+p.who+'.</p></div></section>'+
- '<section class="band sage"><div class="pad"><div class="card"><div class="head" style="margin-bottom:12px"><h3>Таблица «'+p.n+'» — '+rub(PRICE.now)+'</h3></div>'+priceBlock('цена этой таблицы')+'<p class="gift" style="margin-top:14px;font-size:15px;line-height:1.45"><b>В комплекте бесплатно:</b> ещё '+(ORDER.length-1)+' таблиц, пустые шаблоны, договоры, расписки и видеоинструкции.</p>'+'<div class="setArt"><img loading="lazy" width="680" height="800" src="'+U('img/set.webp')+'" alt="В набор входят таблицы, договоры, расписки, акт и видеоинструкции по Excel, Google Таблицам и работе с телефона"><div><b>Таблицы</b>29 таблиц Excel<br>Смета, КП, акт, прайс<br>и допсоглашение</div></div>'+'<div style="height:14px"></div>'+buyBtn('<span style="display:block;text-align:center">Купить «'+p.n+'» за '+rub(PRICE.now)+'<small style="display:block;font-weight:500;font-size:13px;opacity:.92;margin-top:3px">+ ещё '+(ORDER.length-1)+' таблиц, шаблоны и документы в подарок</small></span>')+'<details style="margin-top:12px"><summary>Можно купить только эту таблицу?</summary><div class="a">Да, '+rub(PRICE.now)+' — это и есть цена этой таблицы. Остальные таблицы, шаблоны и документы мы отдаём в комплекте бесплатно: мастерам часто нужны соседние работы, и так проще, чем докупать по одной.</div></details>'+'<button class="btn o block" data-ask style="margin-top:10px">Спросить про эту таблицу</button></div></div></section>';};
+ '<section class="band sage"><div class="pad"><div class="card"><div class="head" style="margin-bottom:12px"><h3>Таблица «'+p.n+'» — '+amount()+'</h3></div>'+priceBlock('цена этой таблицы')+'<p class="gift" style="margin-top:14px;font-size:15px;line-height:1.45"><b>В комплекте бесплатно:</b> ещё '+(ORDER.length-1)+' таблиц, пустые шаблоны, договоры, расписки и видеоинструкции.</p>'+'<div class="setArt"><img loading="lazy" width="680" height="800" src="'+U('img/set.webp')+'" alt="В набор входят таблицы, договоры, расписки, акт и видеоинструкции по Excel, Google Таблицам и работе с телефона"><div><b>Таблицы</b>29 таблиц Excel<br>Смета, КП, акт, прайс<br>и допсоглашение</div></div>'+'<div style="height:14px"></div>'+buyBtn('Купить «'+p.n+'»')+'<details style="margin-top:12px"><summary>Можно купить только эту таблицу?</summary><div class="a">Да, '+amount()+' — это и есть цена этой таблицы. Остальные таблицы, шаблоны и документы мы отдаём в комплекте бесплатно: мастерам часто нужны соседние работы, и так проще, чем докупать по одной.</div></details>'+'<button class="btn o block" data-ask style="margin-top:10px">Спросить про эту таблицу</button></div></div></section>';};
 V.table.after=function(k){
  const win=$('#pvWindow'),paper=$('#paper'),book=READONLY_LISTS[k],tabs=$('#sheets');
  let zoom=1,width=960,idx=0;
@@ -301,7 +336,7 @@ V.table.after=function(k){
 V.shablony=function(){var T=[1,2,3,4,5,6,7,8].map(function(n){return '<div><b>'+n+' '+(n==1?'направление':(n<5?'направления':'направлений'))+'</b>'+(n==1?'1 вкладка прайса':n+(n<5?' вкладки':' вкладок')+' прайса')+', смета общая</div>';}).join('');
  return '<section class="hero"><div class="pad"><div class="txt"><div class="eyebrow">Пустые шаблоны</div><h1 style="font-size:24px">Не нашли свою таблицу?</h1><p class="lead">Возьмите пустой шаблон: впишите свои работы, единицы и цены, и смета, допсоглашение и акт будут собираться сами, как в готовых таблицах.</p></div></div></section>'+
  '<section class="band"><div class="pad"><div class="head"><div class="eyebrow">8 шаблонов</div><h2>От 1 до 8 направлений в одном файле</h2></div><p class="lead" style="font-size:15px;margin-bottom:12px">Например, у вас электрика и сантехника — берёте шаблон на 2 направления, называете вкладки и заполняете прайс. Одна общая смета соберёт всё вместе.</p><div class="tlist">'+T+'</div><p class="lead" style="font-size:14.5px;margin-top:12px">В каждом шаблоне те же листы, что в готовых таблицах: прайс, прайс для клиента, смета, допсоглашение, акт и материалы. Есть видеоинструкция, как работать с шаблонами.</p></div></section>'+
- '<section class="band sage"><div class="pad"><div class="card"><div class="head" style="margin-bottom:12px"><h3>Пустые шаблоны — '+rub(PRICE.now)+'</h3></div>'+priceBlock('цена шаблонов')+'<p style="margin-top:14px;font-size:15px;line-height:1.45"><b>В комплекте бесплатно:</b> все '+ORDER.length+' готовых таблиц, договоры, расписки и видеоинструкции.</p><div class="setArt"><img loading="lazy" width="680" height="800" src="'+U('img/set.webp')+'" alt="В набор входят таблицы, договоры, расписки, акт и видеоинструкции по Excel, Google Таблицам и работе с телефона"><div><b>Таблицы</b>29 таблиц Excel<br>Смета, КП, акт, прайс<br>и допсоглашение</div></div><div style="height:14px"></div>'+buyBtn('<span style="display:block;text-align:center">Купить шаблоны за '+rub(PRICE.now)+'<small style="display:block;font-weight:500;font-size:13px;opacity:.92;margin-top:3px">+ все '+ORDER.length+' таблиц и документы в подарок</small></span>')+'<button class="btn o block" data-v="catalog" style="margin-top:10px">Посмотреть готовые таблицы</button><button class="btn o block" data-ask style="margin-top:10px">Спросить, подойдёт ли мне</button></div></div></section>';};
+ '<section class="band sage"><div class="pad"><div class="card"><div class="head" style="margin-bottom:12px"><h3>Пустые шаблоны — '+amount()+'</h3></div>'+priceBlock('цена шаблонов')+'<p style="margin-top:14px;font-size:15px;line-height:1.45"><b>В комплекте бесплатно:</b> все '+ORDER.length+' готовых таблиц, договоры, расписки и видеоинструкции.</p><div class="setArt"><img loading="lazy" width="680" height="800" src="'+U('img/set.webp')+'" alt="В набор входят таблицы, договоры, расписки, акт и видеоинструкции по Excel, Google Таблицам и работе с телефона"><div><b>Таблицы</b>29 таблиц Excel<br>Смета, КП, акт, прайс<br>и допсоглашение</div></div><div style="height:14px"></div>'+buyBtn('Купить шаблоны')+'<button class="btn o block" data-v="catalog" style="margin-top:10px">Посмотреть готовые таблицы</button><button class="btn o block" data-ask style="margin-top:10px">Спросить, подойдёт ли мне</button></div></div></section>';};
 V.faq=function(){return '<section class="band"><div class="pad"><div class="head"><div class="eyebrow">Вопросы</div><h2>Частые вопросы</h2></div>'+faqHtml()+'<button class="btn block" data-ask style="margin-top:8px">Задать свой вопрос</button></div></section>';};
 V.buy=function(){return '<section class="hero"><div class="pad"><div class="txt"><div class="eyebrow">Покупка</div><h1 style="font-size:24px">Система смет и документов для мастера</h1></div></div></section>'+
 '<section class="band"><div class="pad"><div class="card">'+priceBlock('один платёж, без подписки')+'<div class="setArt"><img loading="lazy" width="680" height="800" src="'+U('img/set.webp')+'" alt="В набор входят таблицы, договоры, расписки, акт и видеоинструкции по Excel, Google Таблицам и работе с телефона"><div><b>Таблицы</b>29 таблиц Excel<br>Смета, КП, акт, прайс<br>и допсоглашение</div></div>'+'<div style="height:14px"></div>'+buyBtn('Купить набор')+'</div></div></section>'+
@@ -312,7 +347,6 @@ V.buy=function(){return '<section class="hero"><div class="pad"><div class="txt"
 '<div class="step"><i>2</i><div><b>Оплатите картой</b><span>Один платёж, подписки нет.</span></div></div>'+
 '<div class="step"><i>3</i><div><b>Скачайте архив</b><span>Ссылка на файл приходит сразу после оплаты.</span></div></div></div>'+
 '<button class="btn o block" data-ask style="margin-top:14px">Остались вопросы? Написать</button></div></section>';};
-
 var stack=['home'],cur='home',scrollPos={};
 function render(v,arg,push){
  var root=$('#root');var fn=typeof v==='string'?V[v]:null;
@@ -330,9 +364,8 @@ function back(){if(stack.length>1){stack.pop();var s=stack[stack.length-1];rende
 function syncBack(){try{if(!W||!W.BackButton)return;if(stack.length>1)W.BackButton.show();else W.BackButton.hide();}catch(e){}}
 stack=[['home']];
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-v],[data-t],[data-pay],[data-ask],[data-copy]');if(!t)return;
- if(t.hasAttribute('data-copy')){var c=t.getAttribute('data-copy');var ok=false;try{navigator.clipboard.writeText(c).then(function(){toast('Промокод скопирован');},function(){toast('Промокод: '+c);});ok=true;}catch(x){}if(!ok)toast('Промокод: '+c);return;}
- if(t.hasAttribute('data-pay')){openExt(PAY);return;}
+ var t=e.target.closest('[data-v],[data-t],[data-pay],[data-ask]');if(!t)return;
+ if(t.hasAttribute('data-pay')){if(refreshPrices()){toast('Акция завершилась. Проверьте новую цену.');return;}openExt(PAY);return;}
  if(t.hasAttribute('data-ask')){openAsk();return;}
  if(t.hasAttribute('data-t')){hap();go('table',t.getAttribute('data-t'));return;}
  if(t.hasAttribute('data-v')){hap();if(t.classList.contains('tb')||t.closest('.hero')||true){var v=t.getAttribute('data-v');if(t.classList.contains('tb'))tab(v);else go(v);}}
@@ -342,6 +375,6 @@ $('#askTop').addEventListener('click',openAsk);
 if(TGW){try{TGW.expand();TGW.setHeaderColor('#F6F2E6');TGW.setBackgroundColor('#F6F2E6');}catch(e){}}
 if(W){try{W.ready&&W.ready();}catch(e){}try{W.BackButton&&W.BackButton.onClick(back);}catch(e){}}
 $('#mk').src=U('img/mark.webp');
-render('home');
+render('home');scheduleSaleEnd();
 </script><dialog id="clipBox" aria-label="Как считает таблица"><button type="button" id="closeClip">Закрыть ×</button><video controls playsinline preload="none" poster="video-cover.jpg" src="table-demo.mp4"></video></dialog>
 <script>(function(){const box=document.getElementById('clipBox'),v=box.querySelector('video');document.addEventListener('click',function(e){if(e.target.closest('#watchClip')){box.showModal();v.play().catch(function(){});}else if(e.target===box||e.target.closest('#closeClip'))box.close();});box.addEventListener('close',function(){v.pause();});})();</script></body></html>
