@@ -95,6 +95,7 @@ p{margin:0}button{font:inherit;color:inherit}
 .holiday .ribbon svg{width:1.3em;height:1.3em;flex:none}
 .holiday .offer-main{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:center;align-items:baseline;font-size:clamp(16px,4.4vw,20px);font-weight:800}
 .holiday s{font-size:.84em;color:#d3e7de;font-weight:500;white-space:nowrap}
+.btn .tableBonus{display:block;margin-top:4px;font-size:14px;font-weight:600;line-height:1.35;text-wrap:balance}.holiday .tableBonus{color:#ffe7a8;margin-top:1px}
 .holiday .lifetime{font-size:13px;color:#e5f5ed;font-weight:500}
 .holiday:before,.holiday:after{content:'';position:absolute;z-index:-1;height:100%;width:13%;opacity:.14;background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/18px 18px;pointer-events:none}
 .holiday:before{left:0;bottom:0}.holiday:after{right:0;top:0}
@@ -300,19 +301,20 @@ function priceBlock(small){
  return '<div class="price"><b>'+amount()+'</b><small>'+old+small+'</small>'+
  (isSale()?'<span class="until" data-season>Новогодняя цена до 1 января, 00:00 мск</span>':'')+'</div>';
 }
-function buyBtn(label,cls){
+function buyBtn(label,cls,table){
+ var bonus=table&&!isMax?'<span class="tableBonus">Все остальные '+(ORDER.length-1)+' таблиц — в подарок</span>':'';
  var sale=isSale();
  var mark='<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M12 1v22M2.5 6.5l19 11m0-11-19 11M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.7l4.1-1.2-1.1-4.1m10.8 13.2-1.1-4.1 4.1-1.2M3.6 13.3l4.1 1.2-1.1 4.1M17.4 5.4l-1.1 4.1 4.1 1.2"/></svg>';
- var regular='<span style="display:block;text-align:center">'+label+' за '+amount()+'<small style="display:block;font-size:13px;font-weight:500;margin-top:3px">(Доступ навсегда)</small></span>';
+ var regular='<span style="display:block;text-align:center">'+label+' за '+amount()+bonus+'<small style="display:block;font-size:13px;font-weight:500;margin-top:3px">(Доступ навсегда)</small></span>';
  if(!sale)return '<button class="btn block '+(cls||'')+'" data-pay>'+regular+'</button>';
  return '<button class="btn block holiday '+(cls||'')+'" data-pay data-label="'+esc(label)+'"><span class="ribbon">'+mark+'Новогодняя акция до 1 января</span>'+
  '<span class="offer-main"><span>'+label+' за '+amount()+'</span><s>'+rub(REGULAR_PRICE)+'</s></span>'+
- '<span class="lifetime">(Доступ навсегда)</span></button>';
+ bonus+'<span class="lifetime">(Доступ навсегда)</span></button>';
 }
 function refreshPrices(){
  if(isMax||isSale()||!document.querySelector('.holiday'))return false;
  document.querySelectorAll('.holiday').forEach(function(b){
-   b.outerHTML=buyBtn(esc(b.getAttribute('data-label')),b.classList.contains('o')?'o':'');
+   b.outerHTML=buyBtn(esc(b.getAttribute('data-label')),b.classList.contains('o')?'o':'',!!b.querySelector('.tableBonus'));
  });
  document.querySelectorAll('[data-season]').forEach(function(n){n.remove();});
  document.querySelectorAll('[data-amount]').forEach(function(n){n.textContent=rub(currentPrice());});
@@ -365,7 +367,7 @@ V.table=function(k){var p=P[k],w=num(p.works),m=num(p.mats);
  '<section class="band alt"><div class="pad"><div class="head"><div class="eyebrow">Листы таблицы</div><h2>Просмотр таблицы</h2></div>' +viewerMarkup()+'</div></section>'+
  '<section class="band"><div class="pad"><div class="head"><div class="eyebrow">Что в прайсе</div><h2>Разделы работ</h2></div><div class="sec">'+p.sec.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div>'+
  '<p class="lead" style="margin-top:14px;font-size:14.5px">'+(k==='podkluch'?'':p.sheets.length>1?'Вкладки прайса: '+p.sheets.join(', ')+'. ':p.sheets[0]+'. ')+'Подходит для '+p.who+'.</p></div></section>'+
- '<section class="band sage"><div class="pad"><div class="card"><div class="head" style="margin-bottom:12px"><h3>Таблица «'+p.n+'» — '+amount()+'</h3></div>'+priceBlock('цена этой таблицы')+'<p class="gift" style="margin-top:14px;font-size:15px;line-height:1.45"><b>В комплекте бесплатно:</b> ещё '+(ORDER.length-1)+' таблиц, пустые шаблоны, договоры, расписки и видеоинструкции.</p>'+'<div class="setArt"><img loading="lazy" width="680" height="800" src="'+U('img/set.webp')+'" alt="В набор входят таблицы, договоры, расписки, акт и видеоинструкции по Excel, Google Таблицам и работе с телефона"><div><b>Таблицы</b>30 таблиц Excel<br>Смета, КП, акт, прайс<br>и допсоглашение</div></div>'+'<div style="height:14px"></div>'+buyBtn('Купить «'+p.n+'»')+'<details style="margin-top:12px"><summary>Можно купить только эту таблицу?</summary><div class="a">Да, '+amount()+' — это и есть цена этой таблицы. Остальные таблицы, шаблоны и документы мы отдаём в комплекте бесплатно: мастерам часто нужны соседние работы, и так проще, чем докупать по одной.</div></details>'+'<button class="btn o block" data-ask style="margin-top:10px">Спросить про эту таблицу</button></div></div></section>';};
+ '<section class="band sage"><div class="pad"><div class="card"><div class="head" style="margin-bottom:12px"><h3>Таблица «'+p.n+'» — '+amount()+'</h3></div>'+priceBlock('цена этой таблицы')+'<p class="gift" style="margin-top:14px;font-size:15px;line-height:1.45"><b>В комплекте бесплатно:</b> ещё '+(ORDER.length-1)+' таблиц, пустые шаблоны, договоры, расписки и видеоинструкции.</p>'+'<div class="setArt"><img loading="lazy" width="680" height="800" src="'+U('img/set.webp')+'" alt="В набор входят таблицы, договоры, расписки, акт и видеоинструкции по Excel, Google Таблицам и работе с телефона"><div><b>Таблицы</b>30 таблиц Excel<br>Смета, КП, акт, прайс<br>и допсоглашение</div></div>'+'<div style="height:14px"></div>'+buyBtn('Купить «'+p.n+'»','',true)+'<details style="margin-top:12px"><summary>Можно купить только эту таблицу?</summary><div class="a">Да, '+amount()+' — это и есть цена этой таблицы. Остальные таблицы, шаблоны и документы мы отдаём в комплекте бесплатно: мастерам часто нужны соседние работы, и так проще, чем докупать по одной.</div></details>'+'<button class="btn o block" data-ask style="margin-top:10px">Спросить про эту таблицу</button></div></div></section>';};
 V.table.after=function(k){
  const template=k==='shablony';let book=READONLY_LISTS[k];
  const win=$('#pvWindow'),paper=$('#paper'),tabs=$('#sheets');
