@@ -87,19 +87,10 @@ p{margin:0}button{font:inherit;color:inherit}
 .sec{display:flex;flex-wrap:wrap;gap:8px}.sec span{background:var(--sage);color:var(--green-d);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600}
 /* price */
 .price b{font-family:var(--fd);font-size:44px;color:var(--green-d);display:block;line-height:1}.price small{display:block;color:var(--muted);margin-top:6px}
-/* Новогоднее предложение */
+/* Стоимость набора */
 .price b{font-size:clamp(32px,10vw,44px)}
 .price s{white-space:nowrap}
-.btn.holiday{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:5px;isolation:isolate;overflow:hidden;position:relative;padding:13px 8px 12px;border:1px solid #09533f;color:#fff;background:linear-gradient(110deg,#07523f,#0b7054 55%,#07523f);text-align:center;line-height:1.25}
-.holiday .ribbon{display:flex;align-items:center;justify-content:center;gap:6px;color:#ffe7a8;font-size:clamp(12px,3.55vw,15px);font-weight:600}
-.holiday .ribbon svg{width:1.3em;height:1.3em;flex:none}
-.holiday .offer-main{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:center;align-items:baseline;font-size:clamp(16px,4.4vw,20px);font-weight:800}
-.holiday s{font-size:.84em;color:#d3e7de;font-weight:500;white-space:nowrap}
-.btn .tableBonus{display:block;margin-top:4px;font-size:14px;font-weight:600;line-height:1.35;text-wrap:balance}.holiday .tableBonus{color:#ffe7a8;margin-top:1px}
-.holiday .lifetime{font-size:13px;color:#e5f5ed;font-weight:500}
-.holiday:before,.holiday:after{content:'';position:absolute;z-index:-1;height:100%;width:13%;opacity:.14;background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/18px 18px;pointer-events:none}
-.holiday:before{left:0;bottom:0}.holiday:after{right:0;top:0}
-.price .until{color:var(--green-d);display:block;margin-top:6px;font-size:14px;font-weight:700}
+.btn .tableBonus{display:block;margin-top:4px;font-size:14px;font-weight:600;line-height:1.35;text-wrap:balance}
 
 .ck{color:var(--green);font-weight:800}
 /* faq */
@@ -263,11 +254,8 @@ var GROUPS=['Инженерные системы','Отделка','Строит
 /* ===== НАСТРОЙКИ (те же, что на сайте) ===== */
 var PAY='https://link.payform.ru/?paymentLinkId=8551c4ba-08ef-4eac-916e-472c0bf1ae49'; /* оплата из Telegram */
 var PAY_MAX='https://payform.ru/tpcTf42/'; /* оплата из MAX */
-var SALE_END=Date.parse('2027-01-01T00:00:00+03:00');
-var REGULAR_PRICE=1990, SALE_PRICE=1290;
-function isSale(){return !isMax && Date.now()<SALE_END;}
-function currentPrice(){return isMax?1490:(isSale()?SALE_PRICE:REGULAR_PRICE);}
-function amount(){return '<span data-amount style="white-space:nowrap">'+rub(currentPrice())+'</span>';}
+var PRICE=1490;
+function amount(){return '<span data-amount style="white-space:nowrap">'+rub(PRICE)+'</span>';}
 
 var contactUrl='https://t.me/Kozlov_Ander';
 /* ========================================= */
@@ -297,36 +285,14 @@ function openExt(u){hap();try{if(W&&W.openLink){W.openLink(u);return;}}catch(e){
 function openTg(u){hap();try{if(TGW&&TGW.openTelegramLink){TGW.openTelegramLink(u);return;}}catch(e){}openExt(u);}
 function num(s){var m=/(более|почти)?\s*(\d+)/.exec(s)||[];return {p:m[1]||'',n:m[2]||''};}
 function priceBlock(small){
- var old=isMax||isSale()?'<s data-season>'+rub(REGULAR_PRICE)+'</s> ':'';
- return '<div class="price"><b>'+amount()+'</b><small>'+old+small+'</small>'+
- (isSale()?'<span class="until" data-season>Новогодняя цена до 1 января, 00:00 мск</span>':'')+'</div>';
+ var old=isMax?'<s>'+rub(1990)+'</s> ':'';
+ return '<div class="price"><b>'+amount()+'</b><small>'+old+small+'</small></div>';
 }
 function buyBtn(label,cls,table){
  var bonus=table&&!isMax?'<span class="tableBonus">Все остальные '+(ORDER.length-1)+' таблиц — в подарок</span>':'';
- var sale=isSale();
- var mark='<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M12 1v22M2.5 6.5l19 11m0-11-19 11M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.7l4.1-1.2-1.1-4.1m10.8 13.2-1.1-4.1 4.1-1.2M3.6 13.3l4.1 1.2-1.1 4.1M17.4 5.4l-1.1 4.1 4.1 1.2"/></svg>';
  var regular='<span style="display:block;text-align:center">'+label+' за '+amount()+bonus+'<small style="display:block;font-size:13px;font-weight:500;margin-top:3px">(Доступ навсегда)</small></span>';
- if(!sale)return '<button class="btn block '+(cls||'')+'" data-pay>'+regular+'</button>';
- return '<button class="btn block holiday '+(cls||'')+'" data-pay data-label="'+esc(label)+'"><span class="ribbon">'+mark+'Новогодняя акция до 1 января</span>'+
- '<span class="offer-main"><span>'+label+' за '+amount()+'</span><s>'+rub(REGULAR_PRICE)+'</s></span>'+
- bonus+'<span class="lifetime">(Доступ навсегда)</span></button>';
+ return '<button class="btn block '+(cls||'')+'" data-pay>'+regular+'</button>';
 }
-function refreshPrices(){
- if(isMax||isSale()||!document.querySelector('.holiday'))return false;
- document.querySelectorAll('.holiday').forEach(function(b){
-   b.outerHTML=buyBtn(esc(b.getAttribute('data-label')),b.classList.contains('o')?'o':'',!!b.querySelector('.tableBonus'));
- });
- document.querySelectorAll('[data-season]').forEach(function(n){n.remove();});
- document.querySelectorAll('[data-amount]').forEach(function(n){n.textContent=rub(currentPrice());});
- return true;
-}
-function scheduleSaleEnd(){
- if(!isSale()){refreshPrices();return;}
- setTimeout(scheduleSaleEnd,Math.min(SALE_END-Date.now()+50,2147483647));
-}
-document.addEventListener('visibilitychange',refreshPrices);
-window.addEventListener('pageshow',refreshPrices);
-window.addEventListener('focus',refreshPrices);
 
 function faqHtml(n){return FAQ.slice(0,n||FAQ.length).map(function(q){return '<details><summary>'+q[0]+'</summary><div class="a">'+q[1]+'</div></details>';}).join('');}
 function rowHtml(k){var p=P[k],w=num(p.works),m=num(p.mats);
@@ -644,7 +610,7 @@ function syncBack(){try{if(!W||!W.BackButton)return;if(stack.length>1)W.BackButt
 stack=[['home']];
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-v],[data-t],[data-pay],[data-ask]');if(!t)return;
- if(t.hasAttribute('data-pay')){if(refreshPrices()){toast('Акция завершилась. Проверьте новую цену.');return;}openExt(PAY);return;}
+ if(t.hasAttribute('data-pay')){openExt(PAY);return;}
  if(t.hasAttribute('data-ask')){openAsk();return;}
  if(t.hasAttribute('data-t')){hap();go('table',t.getAttribute('data-t'));return;}
  if(t.hasAttribute('data-v')){hap();if(t.classList.contains('tb')||t.closest('.hero')||true){var v=t.getAttribute('data-v');if(t.classList.contains('tb'))tab(v);else go(v);}}
@@ -654,6 +620,6 @@ $('#askTop').addEventListener('click',openAsk);
 if(TGW){try{TGW.expand();TGW.setHeaderColor('#F6F2E6');TGW.setBackgroundColor('#F6F2E6');}catch(e){}}
 if(W){try{W.ready&&W.ready();}catch(e){}try{W.BackButton&&W.BackButton.onClick(back);}catch(e){}}
 $('#mk').src=U('img/mark.webp');
-render('home');scheduleSaleEnd();
+render('home');
 </script><dialog id="clipBox" aria-label="Как считает таблица"><button type="button" id="closeClip">Закрыть ×</button><video controls playsinline preload="none" poster="video-cover.jpg" src="table-demo.mp4"></video></dialog>
 <script>(function(){const box=document.getElementById('clipBox'),v=box.querySelector('video');document.addEventListener('click',function(e){if(e.target.closest('#watchClip')){box.showModal();v.play().catch(function(){});}else if(e.target===box||e.target.closest('#closeClip'))box.close();});box.addEventListener('close',function(){v.pause();});})();</script></body></html>
