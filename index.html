@@ -87,6 +87,16 @@ p{margin:0}button{font:inherit;color:inherit}
 .sec{display:flex;flex-wrap:wrap;gap:8px}.sec span{background:var(--sage);color:var(--green-d);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600}
 /* price */
 .price b{font-family:var(--fd);font-size:44px;color:var(--green-d);display:block;line-height:1}.price small{display:block;color:var(--muted);margin-top:6px}
+.promo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--yel,#FFF2CC);border:1.5px dashed var(--sun);border-radius:14px;padding:12px 14px;background:#FFF2CC}
+.promo span{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block}
+.promo b{font-family:var(--fm);font-size:20px;letter-spacing:.05em}
+.promo em{font-style:normal;font-size:13px;color:var(--muted);display:block;margin-top:2px}
+.promo b{display:block;font-size:clamp(16px,4.8vw,20px);line-height:1.4;letter-spacing:.01em}
+.seats{display:flex;align-items:baseline;gap:10px;margin:0 2px;color:#a8420c;font-size:15px;line-height:1.4;font-weight:600;text-wrap:balance}
+.seats:before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 4px rgba(232,89,12,.18)}
+.seats s,.seats strong{white-space:nowrap}
+.seats s{color:var(--muted)}
+@media(max-width:420px){.telegramOffer .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.telegramOffer .num{min-width:0;padding:10px}.telegramOffer .num span{display:block;margin:0;overflow-wrap:anywhere}}
 /* Стоимость набора */
 .price b{font-size:clamp(32px,10vw,44px)}
 .price s{white-space:nowrap}
@@ -255,6 +265,10 @@ var GROUPS=['Инженерные системы','Отделка','Строит
 var PAY='https://link.payform.ru/?paymentLinkId=8551c4ba-08ef-4eac-916e-472c0bf1ae49'; /* оплата из Telegram */
 var PAY_MAX='https://payform.ru/tpcTf42/'; /* оплата из MAX */
 var PRICE=1490;
+var OLD_PRICE=1990;
+// Остаток общей акции в Telegram. Обновляется вручную по фактическим продажам.
+var SEATS=17, TOTAL_SEATS=100;
+function seatW(n){var m=n%100,k=n%10;if(m>10&&m<20)return 'мест';if(k==1)return 'место';if(k>1&&k<5)return 'места';return 'мест';}
 function amount(){return '<span data-amount style="white-space:nowrap">'+rub(PRICE)+'</span>';}
 
 var contactUrl='https://t.me/Kozlov_Ander';
@@ -274,7 +288,7 @@ var FAQ=[
 ];
 var TGW=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.platform&&Telegram.WebApp.platform!=='unknown')?Telegram.WebApp:null;
 var W=TGW||window.WebApp||null; /* Telegram, если открыто в Telegram; иначе MAX */
-var isMax=!TGW&&!!(window.WebApp&&window.WebApp.initData); if(isMax)PAY=PAY_MAX;
+var isMax=!TGW&&!!(window.WebApp&&window.WebApp.initData); if(isMax)PAY=PAY_MAX;else document.getElementById('root').classList.add('telegramOffer');
 function U(p){return (window.__M&&window.__M[p])||p;}
 function $(s,e){return (e||document).querySelector(s);}
 function rub(n){return n.toLocaleString('ru-RU')+' ₽';}
@@ -284,9 +298,18 @@ function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 function openExt(u){hap();try{if(W&&W.openLink){W.openLink(u);return;}}catch(e){}window.open(u,'_blank');}
 function openTg(u){hap();try{if(TGW&&TGW.openTelegramLink){TGW.openTelegramLink(u);return;}}catch(e){}openExt(u);}
 function num(s){var m=/(более|почти)?\s*(\d+)/.exec(s)||[];return {p:m[1]||'',n:m[2]||''};}
+function seatsLabel(){
+ return 'Осталось '+SEATS+' '+seatW(SEATS)+' из '+TOTAL_SEATS;
+}
+function seatsLine(){
+ if(isMax||SEATS<1)return '';
+ return '<div class="seats"><span><strong>'+seatsLabel()+'</strong> по&nbsp;цене '+amount()+' вместо <s>'+rub(OLD_PRICE)+'</s></span></div>';
+}
 function priceBlock(small){
- var old=isMax?'<s>'+rub(1990)+'</s> ':'';
- return '<div class="price"><b>'+amount()+'</b><small>'+old+small+'</small></div>';
+ var showSeats=!isMax&&SEATS>0;
+ var old=isMax||showSeats?'<s>'+rub(OLD_PRICE)+'</s> '+(showSeats?'· ':''):'';
+ var promo=showSeats?'<div class="promo"><div><span>Цена со скидкой '+rub(PRICE)+'</span><b>'+seatsLabel()+'</b><em>по этой цене</em></div></div>':'';
+ return '<div class="price"><b>'+amount()+'</b><small>'+old+small+'</small></div>'+promo;
 }
 function buyBtn(label,cls,table){
  var bonus=table&&!isMax?'<span class="tableBonus">Все остальные '+(ORDER.length-1)+' таблиц — в подарок</span>':'';
@@ -304,7 +327,7 @@ V.home=function(){return ''+"<button type=\"button\" id=\"watchClip\"><span aria
 '<section class="hero"><div class="pad"><div class="txt"><div class="eyebrow">Таблицы Excel для мастеров</div>'+
 '<h1>Смета, допсоглашение и акт в одной таблице</h1>'+
 '<p class="lead">30 таблиц для мастеров. В «Ремонте под ключ» можно собрать работы и материалы по всему объекту в одной смете. Впишите объём работ, остальное посчитается само.</p>'+
-'<div class="cta"><button class="btn block" data-v="catalog">Посмотреть таблицы</button><button class="btn block nf" data-v="shablony">Не нашли свою таблицу?<small>Есть пустые шаблоны под любое направление</small></button>'+buyBtn('Купить набор','o')+'</div>'+
+'<div class="cta"><button class="btn block" data-v="catalog">Посмотреть таблицы</button><button class="btn block nf" data-v="shablony">Не нашли свою таблицу?<small>Есть пустые шаблоны под любое направление</small></button>'+buyBtn('Купить набор','o')+'</div>'+seatsLine()+
 '<div class="facts"><span>30 таблиц</span><span>КП и смета</span><span>один архив с файлами</span></div></div>'+
 '<figure><img src="'+U('img/hero.webp')+'" alt="Смета и акт в Excel" width="800" height="600" style="width:100%"></figure></div></section>'+
 '<section class="band"><div class="pad"><div class="head"><div class="eyebrow">Как это работает</div><h2>Четыре шага до акта</h2></div><div class="steps">'+
